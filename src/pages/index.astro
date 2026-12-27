@@ -9,54 +9,136 @@ const publishedPosts = (await getCollection('blog', ({ data }) => !data.draft)).
 const recentPosts = publishedPosts.slice(0, 3);
 const formatDate = (date: Date) =>
   date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+
+const cliData = {
+  whoami: `${profile.name} — ${profile.role} @ Cimpress (${profile.location}). Building low-latency cloud systems & AI dev pipelines.`,
+  highlights: [
+    '-$500K/yr Linux cloud migration @ Cimpress',
+    '-$100K/yr AWS S3 NAT savings @ Cimpress',
+    '100ms -> <10ms latency via ElastiCache',
+    '12,500+ person-hours saved @ WTW',
+    '3.93/4.0 M.S. CS @ Arizona State University',
+  ],
+  exp: experience.map((e) => `${e.period}  |  ${e.company} (${e.location}) — ${e.role}`),
+  projects: projects.map((p) => `${p.title} [${p.metric}] — ${p.subtitle}`),
+  stack: skills.map((s) => `${s.category}: ${s.items.slice(0, 6).join(', ')}`),
+  edu: education.map((e) => `${e.degree} — ${e.school} (${e.scoreLabel}: ${e.score})`),
+  blog: publishedPosts.map((p) => `${p.id}  —  ${p.data.title}`),
+  contact: `email: ${profile.email}\ngithub: ${profile.github}\nlinkedin: ${profile.linkedin}`,
+};
 ---
 
 <BaseLayout>
   <div id="top" class="container">
-    <!-- Hero -->
+    <!-- Hero + Telemetry HUD + Interactive CLI -->
     <section class="hero">
-      <div class="hero-eyebrow">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span>{profile.role} &middot; Cimpress, {profile.location}</span>
-      </div>
-      <h1 class="hero-title">{profile.name}</h1>
-      <p class="hero-role">{profile.headline}</p>
-      <p class="hero-summary">{profile.tagline}</p>
-
-      <div class="hero-actions">
-        <a href="#experience" class="btn btn-primary">View Resume</a>
-        <button type="button" class="btn btn-secondary" onclick="window.print()">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M6 9V2h12v7" />
-            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
-            <path d="M6 14h12v8H6z" />
-          </svg>
-          Print / Save PDF
-        </button>
-
-        <div class="social-row">
-          <a href={profile.github} class="icon-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
-            </svg>
-          </a>
-          <a href={profile.linkedin} class="icon-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
-            </svg>
-          </a>
-          <a href={`mailto:${profile.email}`} class="icon-link" aria-label="Email" title={profile.email}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect width="20" height="16" x="2" y="4" rx="2" />
-              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-            </svg>
-          </a>
+      <div class="hud-bar" aria-label="System telemetry summary">
+        <div class="hud-left">
+          <span class="hud-status">
+            <span class="hud-dot" aria-hidden="true"></span>
+            <span><strong class="hud-accent">STATUS:</strong> ONLINE</span>
+          </span>
+          <span class="hud-sep">|</span>
+          <span class="hud-muted">role=<strong style="color: var(--text);">SWE @ Cimpress</strong></span>
+        </div>
+        <div class="hud-right">
+          <span class="hud-muted">p99: <span class="hud-accent">&lt;10ms</span></span>
+          <span class="hud-muted">saved: <span class="hud-warn">$600K/yr</span></span>
+          <span class="hud-muted">region: <strong style="color: var(--text);">IN / US</strong></span>
         </div>
       </div>
 
+      <div class="hero-grid">
+        <div class="hero-panel">
+          <div>
+            <div class="cmd-eyebrow">&gt; whoami</div>
+            <h1 class="hero-title">{profile.name}</h1>
+            <p class="hero-role">cloud_infra &middot; distributed_systems &middot; ai_workflows</p>
+            <p class="hero-summary">{profile.tagline}</p>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#experience" class="btn btn-primary">./resume.sh</a>
+            <button type="button" class="btn btn-secondary" onclick="window.print()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 9V2h12v7" />
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                <path d="M6 14h12v8H6z" />
+              </svg>
+              print.pdf
+            </button>
+
+            <div class="social-row">
+              <a href={profile.github} class="icon-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+                </svg>
+              </a>
+              <a href={profile.linkedin} class="icon-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+                </svg>
+              </a>
+              <a href={`mailto:${profile.email}`} class="icon-link" aria-label="Email" title={profile.email}>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Mini CLI -->
+        <aside class="terminal-card" aria-label="Interactive portfolio terminal">
+          <div class="terminal-chrome">
+            <div class="terminal-dots" aria-hidden="true">
+              <span class="dot dot-r"></span>
+              <span class="dot dot-y"></span>
+              <span class="dot dot-g"></span>
+            </div>
+            <span class="terminal-title">guest@harshit.dev:~</span>
+            <span class="terminal-tag">tty0</span>
+          </div>
+
+          <div id="term-output" class="terminal-output" aria-live="polite">
+            <div class="term-line term-muted">Welcome! Type <span class="term-prompt">help</span> or click a command below.</div>
+            <div class="term-line"><span class="term-prompt">$</span> highlights</div>
+            <div class="term-line term-amber">• -$600K/yr cloud &amp; NAT savings</div>
+            <div class="term-line term-amber">• 100ms → &lt;10ms latency (ElastiCache)</div>
+            <div class="term-line term-amber">• 12,500+ person-hours automated @ WTW</div>
+            <div class="term-line term-amber">• 3.93/4.0 M.S. CS @ ASU</div>
+          </div>
+
+          <div class="terminal-bottom">
+            <form id="term-form" class="terminal-form">
+              <span class="term-prompt" aria-hidden="true">$</span>
+              <input
+                id="term-input"
+                class="terminal-input"
+                type="text"
+                placeholder="help | stack | exp | ls blog | theme"
+                aria-label="Terminal command input"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <button type="submit" class="terminal-run">run</button>
+            </form>
+            <div class="terminal-chips" aria-label="Quick commands">
+              <button type="button" class="chip-btn" data-cmd="help">help</button>
+              <button type="button" class="chip-btn" data-cmd="exp">exp</button>
+              <button type="button" class="chip-btn" data-cmd="stack">stack</button>
+              <button type="button" class="chip-btn" data-cmd="ls blog">ls blog</button>
+              <button type="button" class="chip-btn" data-cmd="contact">contact</button>
+              <button type="button" class="chip-btn" data-cmd="theme">theme</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
       <div class="metrics-grid" aria-label="Career highlights">
-        {profile.metrics.map((m) => (
-          <div class="metric-card">
+        {profile.metrics.map((m, idx) => (
+          <div class={`metric-card ${idx === 0 || idx === 2 ? 'is-amber' : ''}`}>
             <div class="metric-value">{m.value}</div>
             <div class="metric-label">{m.label}</div>
           </div>
@@ -68,13 +150,13 @@ const formatDate = (date: Date) =>
     <section class="section" id="about">
       <div class="section-header">
         <div>
-          <div class="section-eyebrow">01 / About</div>
+          <div class="section-eyebrow">[01] / about</div>
           <h2 class="section-title">About Me</h2>
         </div>
       </div>
 
       <div class="about-grid">
-        <div class="about-copy">
+        <div class="about-panel about-copy">
           {profile.about.map((para) => (
             <p>{para}</p>
           ))}
@@ -95,20 +177,23 @@ const formatDate = (date: Date) =>
     <section class="section" id="experience">
       <div class="section-header">
         <div>
-          <div class="section-eyebrow">02 / Resume</div>
+          <div class="section-eyebrow">[02] / resume</div>
           <h2 class="section-title">Experience</h2>
         </div>
         <a href={`mailto:${profile.email}?subject=Resume%20Inquiry`} class="section-action">
-          Get in touch &rarr;
+          contact --email &rarr;
         </a>
       </div>
 
       <div class="timeline">
-        {experience.map((job) => (
+        {experience.map((job, idx) => (
           <article class="role-card">
             <div class="role-top">
               <div>
-                <h3 class="role-company">{job.company}</h3>
+                <h3 class="role-company">
+                  <span class="role-index">0{idx + 1}</span>
+                  {job.company}
+                </h3>
                 <div class="role-meta">{job.role} &middot; {job.location}</div>
               </div>
               <span class="role-period">{job.period}</span>
@@ -132,11 +217,11 @@ const formatDate = (date: Date) =>
     <section class="section" id="projects">
       <div class="section-header">
         <div>
-          <div class="section-eyebrow">03 / Selected Work</div>
+          <div class="section-eyebrow">[03] / selected_work</div>
           <h2 class="section-title">Projects</h2>
         </div>
         <a href={profile.github} target="_blank" rel="noopener noreferrer" class="section-action">
-          More on GitHub &rarr;
+          github.com/thehvshah97 &rarr;
         </a>
       </div>
 
@@ -168,8 +253,8 @@ const formatDate = (date: Date) =>
     <section class="section" id="education">
       <div class="section-header">
         <div>
-          <div class="section-eyebrow">04 / Academics</div>
-          <h2 class="section-title">Education</h2>
+          <div class="section-eyebrow">[04] / education</div>
+          <h2 class="section-title">Academics</h2>
         </div>
       </div>
 
@@ -194,7 +279,7 @@ const formatDate = (date: Date) =>
     <section class="section" id="skills">
       <div class="section-header">
         <div>
-          <div class="section-eyebrow">05 / Capabilities</div>
+          <div class="section-eyebrow">[05] / capabilities</div>
           <h2 class="section-title">Technical Skills</h2>
         </div>
       </div>
@@ -226,11 +311,11 @@ const formatDate = (date: Date) =>
     <section class="section" id="writing">
       <div class="section-header">
         <div>
-          <div class="section-eyebrow">06 / Writing</div>
-          <h2 class="section-title">Blog</h2>
+          <div class="section-eyebrow">[06] / ~/blog</div>
+          <h2 class="section-title">Writing</h2>
         </div>
         <a href="/blog" class="section-action">
-          Visit blog &rarr;
+          open ~/blog &rarr;
         </a>
       </div>
 
@@ -247,15 +332,127 @@ const formatDate = (date: Date) =>
       ) : (
         <div class="writing-banner">
           <div>
-            <h3>Notes &amp; deep dives coming soon</h3>
+            <h3>Notes &amp; engineering deep dives coming soon</h3>
             <p>
-              This section is already powered by Astro Markdown collections — future posts on
-              cloud cost engineering, distributed systems, and AI developer workflows will appear here.
+              Powered by Astro Markdown collections — future posts on AWS cost engineering,
+              sub-10ms caching, traffic shadowing, and AI developer workflows will appear here.
             </p>
           </div>
-          <a href="/blog" class="btn btn-secondary">View Blog Page</a>
+          <a href="/blog" class="btn btn-secondary">ls ~/blog</a>
         </div>
       )}
     </section>
   </div>
+
+  <script is:inline define:vars={{ cliData }}>
+    (() => {
+      const form = document.getElementById('term-form');
+      const input = document.getElementById('term-input');
+      const output = document.getElementById('term-output');
+      const chips = document.querySelectorAll('.chip-btn[data-cmd]');
+      if (!form || !input || !output) return;
+
+      const appendLine = (text, cls = '') => {
+        const div = document.createElement('div');
+        div.className = cls ? `term-line ${cls}` : 'term-line';
+        div.textContent = text;
+        output.appendChild(div);
+      };
+
+      const appendCmd = (raw) => {
+        const div = document.createElement('div');
+        div.className = 'term-line';
+        const p = document.createElement('span');
+        p.className = 'term-prompt';
+        p.textContent = '$ ';
+        div.appendChild(p);
+        div.appendChild(document.createTextNode(raw));
+        output.appendChild(div);
+      };
+
+      const scrollDown = () => {
+        output.scrollTop = output.scrollHeight;
+      };
+
+      const runCommand = (rawCmd) => {
+        const raw = rawCmd.trim();
+        if (!raw) return;
+        const cmd = raw.toLowerCase();
+
+        if (cmd === 'clear') {
+          output.innerHTML = '';
+          appendLine('Terminal cleared. Type "help" for commands.', 'term-muted');
+          return;
+        }
+
+        appendCmd(raw);
+
+        if (cmd === 'help') {
+          appendLine('Available commands:', 'term-muted');
+          appendLine('  whoami      short intro', 'term-amber');
+          appendLine('  highlights  key career metrics', 'term-amber');
+          appendLine('  exp         experience (jumps to #experience)', 'term-amber');
+          appendLine('  projects    selected work (jumps to #projects)', 'term-amber');
+          appendLine('  stack       technical skills summary', 'term-amber');
+          appendLine('  edu         education & GPA', 'term-amber');
+          appendLine('  ls blog     list published blog posts', 'term-amber');
+          appendLine('  contact     email & social links', 'term-amber');
+          appendLine('  theme       toggle dark / light mode', 'term-amber');
+          appendLine('  clear       clear terminal output', 'term-amber');
+        } else if (cmd === 'whoami') {
+          appendLine(cliData.whoami);
+        } else if (cmd === 'highlights') {
+          cliData.highlights.forEach((h) => appendLine(`• ${h}`, 'term-amber'));
+        } else if (cmd === 'exp' || cmd === 'resume') {
+          cliData.exp.forEach((e) => appendLine(`▸ ${e}`));
+          const el = document.getElementById('experience');
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        } else if (cmd === 'projects') {
+          cliData.projects.forEach((p) => appendLine(`▸ ${p}`));
+          const el = document.getElementById('projects');
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        } else if (cmd === 'stack' || cmd === 'skills') {
+          cliData.stack.forEach((s) => appendLine(s));
+        } else if (cmd === 'edu' || cmd === 'education') {
+          cliData.edu.forEach((e) => appendLine(`▸ ${e}`));
+        } else if (cmd === 'ls blog' || cmd === 'blog') {
+          if (cliData.blog.length === 0) {
+            appendLine('0 published posts yet — visit /blog when live.', 'term-muted');
+          } else {
+            cliData.blog.forEach((b) => appendLine(b));
+          }
+          const link = document.createElement('a');
+          link.href = '/blog';
+          link.className = 'term-line term-link';
+          link.textContent = '→ open /blog';
+          output.appendChild(link);
+        } else if (cmd === 'contact') {
+          cliData.contact.split('\n').forEach((line) => appendLine(line, 'term-amber'));
+        } else if (cmd === 'theme') {
+          const next = window.__togglePortfolioTheme ? window.__togglePortfolioTheme() : 'dark';
+          appendLine(`Theme switched to: ${next}`, 'term-prompt');
+        } else {
+          appendLine(`command not found: ${raw} (try "help")`, 'term-err');
+        }
+
+        while (output.children.length > 40) {
+          output.removeChild(output.firstChild);
+        }
+        scrollDown();
+      };
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        runCommand(input.value);
+        input.value = '';
+      });
+
+      chips.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          runCommand(btn.getAttribute('data-cmd') || '');
+          input.focus();
+        });
+      });
+    })();
+  </script>
 </BaseLayout>

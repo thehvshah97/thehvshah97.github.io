@@ -20,21 +20,24 @@ const formatDate = (date: Date) =>
 
 <BaseLayout title={`${post.data.title} — ${profile.name}`} description={post.data.description}>
   <article id="top" class="container article-wrap">
-    <a href="/blog" class="article-back">&larr; Back to Blog</a>
-    <h1 class="article-title">{post.data.title}</h1>
-    <div class="article-meta">
-      Published {formatDate(post.data.pubDate)}
-      {post.data.updatedDate && <> &middot; Updated {formatDate(post.data.updatedDate)}</>}
-    </div>
-    {post.data.tags.length > 0 && (
-      <div class="tag-list">
-        {post.data.tags.map((tag) => (
-          <span class="tag">{tag}</span>
-        ))}
+    <a href="/blog" class="article-back">&larr; cd ~/blog</a>
+    <div class="article-card">
+      <div class="cmd-eyebrow">cat {post.id}.md</div>
+      <h1 class="article-title">{post.data.title}</h1>
+      <div class="article-meta">
+        Published {formatDate(post.data.pubDate)}
+        {post.data.updatedDate && <> &middot; Updated {formatDate(post.data.updatedDate)}</>}
       </div>
-    )}
-    <div class="prose">
-      <Content />
+      {post.data.tags.length > 0 && (
+        <div class="tag-list">
+          {post.data.tags.map((tag) => (
+            <span class="tag">#{tag}</span>
+          ))}
+        </div>
+      )}
+      <div class="prose">
+        <Content />
+      </div>
     </div>
   </article>
 </BaseLayout>

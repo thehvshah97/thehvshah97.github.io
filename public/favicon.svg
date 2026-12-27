@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#0F172A"/>
+  <rect width="64" height="64" rx="14" fill="#0c1310"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" stroke="#34d399" stroke-width="2.5"/>
   <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle"
-    fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
-    font-size="26" font-weight="700" letter-spacing="-1">HS</text>
+    fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+    font-size="25" font-weight="700" letter-spacing="-1">HS</text>
 </svg>

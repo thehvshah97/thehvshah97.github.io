@@ -7,24 +7,26 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 
-const formatDate = (date: Date) =>
-  date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+const formatDate = (date: Date) => date.toISOString().slice(0, 10);
 ---
 
 <BaseLayout
   title={`Blog — ${profile.name}`}
-  description={`Notes and articles by ${profile.name} on cloud infrastructure, backend engineering, and applied AI.`}
+  description={`Engineering notes and articles by ${profile.name} on cloud infrastructure, backend systems, and applied AI.`}
 >
   <div id="top" class="container">
     <section class="page-hero">
-      <div class="section-eyebrow">Writing</div>
+      <div class="console-bar">
+        <span><strong class="hud-accent">~/blog</strong> &middot; ls -la --sort=date</span>
+        <span class="hud-muted">{posts.length} {posts.length === 1 ? 'entry' : 'entries'} published</span>
+      </div>
       <h1 class="page-title">Blog</h1>
       <p class="page-subtitle">
-        Notes on cloud infrastructure, distributed backend systems, automation, and lessons learned building in production.
+        Notes on cloud infrastructure, distributed backend systems, automation, and lessons learned running services in production.
       </p>
     </section>
 
-    <section class="section" style="padding-top: 32px; border-top: none;">
+    <section class="section" style="padding-top: 12px; border-top: none;">
       {posts.length > 0 ? (
         <div class="post-list">
           {posts.map((post) => (
@@ -35,7 +37,7 @@ const formatDate = (date: Date) =>
               {post.data.tags.length > 0 && (
                 <div class="tag-list">
                   {post.data.tags.map((tag) => (
-                    <span class="tag">{tag}</span>
+                    <span class="tag">#{tag}</span>
                   ))}
                 </div>
               )}
@@ -44,12 +46,13 @@ const formatDate = (date: Date) =>
         </div>
       ) : (
         <div class="empty-card">
+          <div class="section-eyebrow" style="margin-bottom: 8px;">status: awaiting first post</div>
           <h2>First posts coming soon</h2>
           <p>
-            The blog is wired up and ready to go. Whenever you want to publish an article, drop a Markdown file into
-            <code class="code-inline">src/content/blog/</code> with <code class="code-inline">draft: false</code>.
+            The blog collection is live and ready. Drop a Markdown file into
+            <code class="code-inline">src/content/blog/</code> with <code class="code-inline">draft: false</code> and push to <code class="code-inline">main</code> to publish.
           </p>
-          <a href="/" class="btn btn-primary">&larr; Back to Portfolio</a>
+          <a href="/" class="btn btn-primary">&larr; cd ~</a>
         </div>
       )}
     </section>
