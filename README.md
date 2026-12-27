@@ -23,7 +23,7 @@ npm run preview
 
 ## Adding a Blog Post
 
-Create a new Markdown file in `src/content/blog/` (see `src/content/blog/welcome.md` for a template):
+Create a new Markdown file in `src/content/blog/`:
 
 ```md
 ---
