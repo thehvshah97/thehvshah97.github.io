@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile } from '../data/resume';
+---
+
+<BaseLayout title={`Page Not Found — ${profile.name}`}>
+  <div id="top" class="container page-hero">
+    <div class="empty-card" style="margin: 48px 0;">
+      <div class="section-eyebrow" style="margin-bottom: 12px;">404</div>
+      <h1 class="page-title" style="margin-bottom: 10px;">Page not found</h1>
+      <p>The page you're looking for doesn't exist or may have moved.</p>
+      <a href="/" class="btn btn-primary">&larr; Return Home</a>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,261 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { profile, experience, projects, education, skills } from '../data/resume';
+
+const publishedPosts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const recentPosts = publishedPosts.slice(0, 3);
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+---
+
+<BaseLayout>
+  <div id="top" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-eyebrow">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>{profile.role} &middot; Cimpress, {profile.location}</span>
+      </div>
+      <h1 class="hero-title">{profile.name}</h1>
+      <p class="hero-role">{profile.headline}</p>
+      <p class="hero-summary">{profile.tagline}</p>
+
+      <div class="hero-actions">
+        <a href="#experience" class="btn btn-primary">View Resume</a>
+        <button type="button" class="btn btn-secondary" onclick="window.print()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9V2h12v7" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <path d="M6 14h12v8H6z" />
+          </svg>
+          Print / Save PDF
+        </button>
+
+        <div class="social-row">
+          <a href={profile.github} class="icon-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+            </svg>
+          </a>
+          <a href={profile.linkedin} class="icon-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+            </svg>
+          </a>
+          <a href={`mailto:${profile.email}`} class="icon-link" aria-label="Email" title={profile.email}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="metrics-grid" aria-label="Career highlights">
+        {profile.metrics.map((m) => (
+          <div class="metric-card">
+            <div class="metric-value">{m.value}</div>
+            <div class="metric-label">{m.label}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">01 / About</div>
+          <h2 class="section-title">About Me</h2>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-copy">
+          {profile.about.map((para) => (
+            <p>{para}</p>
+          ))}
+        </div>
+
+        <aside class="facts-card" aria-label="Quick facts">
+          {profile.quickFacts.map((fact) => (
+            <div class="fact-row">
+              <div class="fact-label">{fact.label}</div>
+              <div class="fact-value">{fact.value}</div>
+            </div>
+          ))}
+        </aside>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="section" id="experience">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">02 / Resume</div>
+          <h2 class="section-title">Experience</h2>
+        </div>
+        <a href={`mailto:${profile.email}?subject=Resume%20Inquiry`} class="section-action">
+          Get in touch &rarr;
+        </a>
+      </div>
+
+      <div class="timeline">
+        {experience.map((job) => (
+          <article class="role-card">
+            <div class="role-top">
+              <div>
+                <h3 class="role-company">{job.company}</h3>
+                <div class="role-meta">{job.role} &middot; {job.location}</div>
+              </div>
+              <span class="role-period">{job.period}</span>
+            </div>
+            <ul class="role-bullets">
+              {job.highlights.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+            <div class="tag-list">
+              {job.tags.map((tag) => (
+                <span class="tag">{tag}</span>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section" id="projects">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">03 / Selected Work</div>
+          <h2 class="section-title">Projects</h2>
+        </div>
+        <a href={profile.github} target="_blank" rel="noopener noreferrer" class="section-action">
+          More on GitHub &rarr;
+        </a>
+      </div>
+
+      <div class="projects-grid">
+        {projects.map((project) => (
+          <article class="project-card">
+            <div class="project-date-row">
+              <span class="project-date">{project.date}</span>
+              <span class="project-badge">{project.metric}</span>
+            </div>
+            <h3 class="project-title">{project.title}</h3>
+            <p class="project-subtitle">{project.subtitle}</p>
+            <ul class="project-bullets">
+              {project.highlights.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+            <div class="tag-list">
+              {project.tech.map((t) => (
+                <span class="tag">{t}</span>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section class="section" id="education">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">04 / Academics</div>
+          <h2 class="section-title">Education</h2>
+        </div>
+      </div>
+
+      <div class="edu-grid">
+        {education.map((edu) => (
+          <article class="edu-card">
+            <h3 class="edu-degree">{edu.degree}</h3>
+            <p class="edu-school">{edu.school} &middot; {edu.location}</p>
+            <div class="edu-meta">
+              <span class="role-period">{edu.period}</span>
+              <span class="project-badge">{edu.scoreLabel}: {edu.score}</span>
+            </div>
+            <p class="edu-coursework">
+              <strong>Coursework:</strong> {edu.coursework.join(', ')}
+            </p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section" id="skills">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">05 / Capabilities</div>
+          <h2 class="section-title">Technical Skills</h2>
+        </div>
+      </div>
+
+      <div class="skills-grid">
+        {skills.map((group) => (
+          <div class="skill-group">
+            <h3 class="skill-category">{group.category}</h3>
+            <div class="tag-list" style="margin-top: 0;">
+              {group.items.map((item) => (
+                <span class="tag">{item}</span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="cert-bar">
+        <span class="cert-label">Certifications</span>
+        <div class="cert-items">
+          {profile.certifications.map((cert) => (
+            <span class="cert-pill">{cert}</span>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Writing / Blog teaser -->
+    <section class="section" id="writing">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">06 / Writing</div>
+          <h2 class="section-title">Blog</h2>
+        </div>
+        <a href="/blog" class="section-action">
+          Visit blog &rarr;
+        </a>
+      </div>
+
+      {recentPosts.length > 0 ? (
+        <div class="post-list">
+          {recentPosts.map((post) => (
+            <a href={`/blog/${post.id}`} class="post-card">
+              <div class="post-date">{formatDate(post.data.pubDate)}</div>
+              <h3 class="post-title">{post.data.title}</h3>
+              <p class="post-desc">{post.data.description}</p>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="writing-banner">
+          <div>
+            <h3>Notes &amp; deep dives coming soon</h3>
+            <p>
+              This section is already powered by Astro Markdown collections — future posts on
+              cloud cost engineering, distributed systems, and AI developer workflows will appear here.
+            </p>
+          </div>
+          <a href="/blog" class="btn btn-secondary">View Blog Page</a>
+        </div>
+      )}
+    </section>
+  </div>
+</BaseLayout>

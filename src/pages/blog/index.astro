@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { profile } from '../../data/resume';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+---
+
+<BaseLayout
+  title={`Blog — ${profile.name}`}
+  description={`Notes and articles by ${profile.name} on cloud infrastructure, backend engineering, and applied AI.`}
+>
+  <div id="top" class="container">
+    <section class="page-hero">
+      <div class="section-eyebrow">Writing</div>
+      <h1 class="page-title">Blog</h1>
+      <p class="page-subtitle">
+        Notes on cloud infrastructure, distributed backend systems, automation, and lessons learned building in production.
+      </p>
+    </section>
+
+    <section class="section" style="padding-top: 32px; border-top: none;">
+      {posts.length > 0 ? (
+        <div class="post-list">
+          {posts.map((post) => (
+            <a href={`/blog/${post.id}`} class="post-card">
+              <div class="post-date">{formatDate(post.data.pubDate)}</div>
+              <h2 class="post-title">{post.data.title}</h2>
+              <p class="post-desc">{post.data.description}</p>
+              {post.data.tags.length > 0 && (
+                <div class="tag-list">
+                  {post.data.tags.map((tag) => (
+                    <span class="tag">{tag}</span>
+                  ))}
+                </div>
+              )}
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="empty-card">
+          <h2>First posts coming soon</h2>
+          <p>
+            The blog is wired up and ready to go. Whenever you want to publish an article, drop a Markdown file into
+            <code class="code-inline">src/content/blog/</code> with <code class="code-inline">draft: false</code>.
+          </p>
+          <a href="/" class="btn btn-primary">&larr; Back to Portfolio</a>
+        </div>
+      )}
+    </section>
+  </div>
+</BaseLayout>
