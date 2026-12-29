@@ -7,13 +7,22 @@ export interface ExperienceItem {
   tags: string[];
 }
 
+export type ProjectCategory = 'Systems & Cloud' | 'Full-Stack' | 'AI & ML' | 'Tooling & CS';
+
 export interface ProjectItem {
+  slug: string;
   title: string;
   subtitle: string;
   date: string;
   metric: string;
+  category: ProjectCategory;
   tech: string[];
   highlights: string[];
+  githubUrl: string;
+  blogSlug?: string;
+  image?: string;
+  imageAlt?: string;
+  featured?: boolean;
 }
 
 export interface EducationItem {
@@ -109,39 +118,162 @@ export const experience: ExperienceItem[] = [
   },
 ];
 
+export const projectCategories: ProjectCategory[] = [
+  'Systems & Cloud',
+  'Full-Stack',
+  'AI & ML',
+  'Tooling & CS',
+];
+
 export const projects: ProjectItem[] = [
   {
+    slug: 'msgbridge',
+    title: 'msgbridge',
+    subtitle: 'Any-to-Any Message Bridge in Go',
+    date: 'Dec 2026',
+    metric: 'N+M plugins',
+    category: 'Systems & Cloud',
+    tech: ['Go', 'Kafka', 'AWS SQS', 'LocalStack', 'Docker'],
+    highlights: [
+      'Replaces N×M broker glue scripts with a single canonical core.Message envelope and zero-dependency core/ package.',
+      'Ships Kafka (franz-go, manual offset commit on Ack), AWS SQS (Delete on Ack), file/JSONL, stdin, and stdout connectors with late-bound JSON config.',
+    ],
+    githubUrl: 'https://github.com/thehvshah97/msgbridge',
+    blogSlug: 'building-msgbridge',
+    featured: true,
+  },
+  {
+    slug: 'agentic-coding-skills',
+    title: 'agentic-coding-skills',
+    subtitle: 'Portable SKILL.md Workflows for AI Coding Agents',
+    date: 'Dec 2026',
+    metric: '12 skills',
+    category: 'Tooling & CS',
+    tech: ['Markdown', 'Shell', 'GitHub Actions', 'AI Agents'],
+    highlights: [
+      'Curated 12 modular engineering workflows (code review, systematic debugging, TDD, architecture planning, security audit, and more) in the portable SKILL.md format.',
+      'Works across Antigravity, Claude Code, OpenAI Codex, and Cursor with CI validation.',
+    ],
+    githubUrl: 'https://github.com/thehvshah97/agentic-coding-skills',
+    featured: true,
+  },
+  {
+    slug: 'logicattack',
     title: 'LogicAttack',
-    subtitle: 'Adversarial Attacks using Propositional Logic',
-    date: 'Aug 2023',
-    metric: '90% attack success rate',
-    tech: ['Python', 'Hugging Face'],
+    subtitle: 'Adversarial NLI Attacks via Propositional Logic',
+    date: 'Mar 2024',
+    metric: '90% attack success',
+    category: 'AI & ML',
+    tech: ['Python', 'Hugging Face', 'RoBERTa', 'NLP'],
     highlights: [
-      'Researched LLM vulnerabilities using propositional logic, identifying key weaknesses in RoBERTa, BERT (SNLI & MNLI), and FLAN-T5 models.',
-      'Executed propositional logic-based adversarial attacks demonstrating a 90% attack success rate.',
+      'Generates adversarial NLI premise–hypothesis pairs using 9 + 2 propositional logic templates (Modus Tollens, Dilemma, Disjunction, Conjunction) across FLAN and SNLI datasets.',
+      'Includes a zero-dependency pure-Python rule engine, unit tests, and RoBERTa-large SNLI evaluation notebooks (6,736 processed SNLI rows).',
     ],
+    githubUrl: 'https://github.com/thehvshah97/LogicAttack',
+    featured: true,
   },
   {
-    title: 'Reddit API Wrapper',
-    subtitle: 'Data Querying & Real-Time Dashboard',
-    date: 'Jul 2023',
-    metric: 'Real-time tracking',
-    tech: ['React', 'Django', 'Python'],
+    slug: 'design-patterns',
+    title: 'Design-Patterns',
+    subtitle: 'Complete GoF + Architectural Patterns Catalog in Java 21',
+    date: 'Dec 2026',
+    metric: '25 patterns',
+    category: 'Tooling & CS',
+    tech: ['Java 21', 'Maven', 'JUnit 5', 'CLI'],
     highlights: [
-      'Designed a React and Django dashboard for real-time tracking of global COVID-19 infections by integrating external APIs for up-to-date reporting.',
-      'Engineered a wrapper simplifying data retrieval through structured querying by tags and custom criteria.',
+      'Implements all 23 Gang of Four patterns plus Blackboard and MVC in cohesive UML-editor and classroom domains.',
+      'Includes an interactive CLI runner (--list, --all, --category, <pattern>) and JUnit 5 test coverage for every pattern.',
     ],
+    githubUrl: 'https://github.com/thehvshah97/Design-Patterns',
+    blogSlug: 'design-patterns-catalog-java',
   },
   {
-    title: 'Neural Image Captioning',
-    subtitle: 'Deep Learning for Social Media',
-    date: 'May 2019',
-    metric: '55.8 BLEU score',
-    tech: ['TensorFlow', 'Python', 'PHP'],
+    slug: 'reddit-api',
+    title: 'RedditApi',
+    subtitle: 'Java 17 & Spring Boot 3.2 OAuth2 Client Wrapper',
+    date: 'Mar 2024',
+    metric: '3 OAuth2 flows',
+    category: 'Systems & Cloud',
+    tech: ['Java 17', 'Spring Boot 3.2', 'OAuth2', 'Maven', 'REST'],
     highlights: [
-      'Implemented a Deep Recurrent Convolutional Neural Network with an LSTM RNN to identify image context and suggest captions integrable with four major social media platforms.',
-      'Achieved a BLEU score of 55.8 on generated captions, equivalent to human-legible speech.',
+      'Supports PASSWORD, CLIENT_CREDENTIALS, and AUTHORIZATION_CODE OAuth2 flows with thread-safe token caching and automatic 401 retry.',
+      'Usable as either a standalone Java client (RedditClient.builder()) or an auto-configured Spring Boot REST service across 6 domain clients.',
     ],
+    githubUrl: 'https://github.com/thehvshah97/RedditApi',
+  },
+  {
+    slug: 'covid-api',
+    title: 'Covid-API',
+    subtitle: 'Stateless FastAPI Backend for US COVID-19 Data',
+    date: 'May 2023',
+    metric: 'FastAPI v2',
+    category: 'Systems & Cloud',
+    tech: ['Python 3.11', 'FastAPI', 'Pydantic v2', 'httpx', 'pytest'],
+    highlights: [
+      'Revamped from Django to a typed, async FastAPI v2 service serving historical COVID Tracking Project metrics with exponential-backoff retries.',
+      'Features a bounded LRU TTL cache, consistent error envelopes, configurable CORS, and automated tests.',
+    ],
+    githubUrl: 'https://github.com/thehvshah97/Covid-API',
+  },
+  {
+    slug: 'covid-tracker',
+    title: 'Covid-Tracker',
+    subtitle: 'Interactive Angular 16 Analytics Dashboard',
+    date: 'May 2023',
+    metric: 'Angular 16',
+    category: 'Full-Stack',
+    tech: ['Angular 16', 'TypeScript', 'Chart.js', 'REST API'],
+    highlights: [
+      'Pairs with Covid-API to visualize US state KPIs, 7-day rolling averages, side-by-side state comparisons, and sortable reporting tables.',
+      'Supports custom date ranges, surge presets, debounced state search, live API status checks, and CSV export.',
+    ],
+    githubUrl: 'https://github.com/thehvshah97/Covid-Tracker',
+    image: '/images/projects/covid-tracker-dashboard.jpg',
+    imageAlt: 'COVID-19 Data Dashboard preview showing state KPI cards and Chart.js time-series visualization',
+  },
+  {
+    slug: 'backpacker',
+    title: 'BackPacker',
+    subtitle: 'Adventure Travel Booking Platform',
+    date: 'Sep 2022',
+    metric: 'PHP 8.3 + Docker',
+    category: 'Full-Stack',
+    tech: ['PHP 8.3', 'MySQL 8', 'PDO', 'Docker Compose', 'CSS'],
+    highlights: [
+      'Modernized from legacy flat-file PHP into a repository-patterned PHP 8.3 + MySQL 8 (PDO) web app with Docker Compose, CSRF protection, and bcrypt auth.',
+      'Features an editorial Trail Guide UI, interactive region spotlight, marketplace filtering, ticket-style booking history, and an admin console.',
+    ],
+    githubUrl: 'https://github.com/thehvshah97/BackPacker',
+    image: '/images/projects/backpacker-home.jpg',
+    imageAlt: 'BackPacker adventure travel booking platform home page with Editorial Bento Trail Guide UI',
+  },
+  {
+    slug: 'caption-generator',
+    title: 'CaptionGenerator',
+    subtitle: 'End-to-End Image Captioning Studio (VGG16 + LSTM)',
+    date: 'Feb 2021',
+    metric: '0.560 BLEU-1',
+    category: 'AI & ML',
+    tech: ['Python', 'TensorFlow', 'Keras', 'VGG16', 'Streamlit'],
+    highlights: [
+      'Trains a 5.53M-parameter VGG16 + LSTM merge decoder on Flickr8k (peak 0.5598 BLEU-1 / 0.3016 BLEU-2 on the 1,000-image test split).',
+      'Packaged with a CLI, modular src/ package, quote & hashtag enrichment, and a Streamlit studio UI with offline preview mode.',
+    ],
+    githubUrl: 'https://github.com/thehvshah97/CaptionGenerator',
+  },
+  {
+    slug: 'leetcode',
+    title: 'Leetcode',
+    subtitle: 'Algorithmic Solutions & Complexity Trade-Offs',
+    date: 'Sep 2022',
+    metric: '121 solutions',
+    category: 'Tooling & CS',
+    tech: ['Python 3.11', 'Algorithms', 'unittest', 'GitHub Actions'],
+    highlights: [
+      '121 zero-dependency Python solution modules grouped across 19 algorithmic topics, including 41 dynamic programming problems.',
+      'Compares recursion, memoization, tabulation, and space-optimized variants with unittest/pytest checks and CI.',
+    ],
+    githubUrl: 'https://github.com/thehvshah97/Leetcode',
   },
 ];
 

@@ -915,6 +915,197 @@ main {
   margin-bottom: 6px;
 }
 
+.project-links {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.project-ext-link {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+  transition: color 0.15s ease;
+}
+
+.project-ext-link:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.project-ext-link.is-secondary {
+  color: var(--warn);
+}
+
+.project-ext-link.is-secondary:hover {
+  color: var(--warn);
+}
+
+/* Dedicated /projects page */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin-bottom: 20px;
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.filter-chip:hover {
+  color: var(--accent);
+  border-color: var(--accent-border);
+}
+
+.filter-chip.is-active {
+  color: var(--accent-text);
+  background: var(--accent);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.filter-count {
+  font-size: 0.7rem;
+  opacity: 0.78;
+}
+
+.filter-search-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg-elevated);
+  min-width: 220px;
+}
+
+.filter-search-wrap:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.filter-search-prompt {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.filter-search {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 0;
+  outline: none;
+}
+
+.filter-search:focus-visible {
+  outline: none;
+}
+
+.filter-search::placeholder {
+  color: var(--text-muted);
+}
+
+.all-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.project-card-full {
+  padding: 0;
+  overflow: hidden;
+}
+
+.project-preview-link {
+  display: block;
+  border-bottom: 1px solid var(--border);
+  background: var(--term-bg);
+  overflow: hidden;
+}
+
+.project-preview {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.25s ease;
+}
+
+.project-preview-link:hover .project-preview {
+  transform: scale(1.025);
+}
+
+.project-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px 22px;
+}
+
+.project-meta-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.project-cat {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--warn);
+  background: var(--warn-soft);
+  border: 1px solid var(--warn-border);
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+
+.empty-filter-state {
+  margin-top: 12px;
+}
+
+.project-card[hidden],
+.empty-filter-state[hidden] {
+  display: none !important;
+}
+
 /* Education & Skills */
 .edu-grid,
 .skills-grid {
@@ -1323,6 +1514,7 @@ main {
   .hero-grid { grid-template-columns: 1fr; }
   .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .projects-grid { grid-template-columns: 1fr; }
+  .all-projects-grid { grid-template-columns: 1fr; }
   .about-grid,
   .edu-grid,
   .skills-grid { grid-template-columns: 1fr; }
@@ -1339,6 +1531,7 @@ main {
   .metrics-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
   .role-card { padding: 18px 20px; }
   .hud-sep { display: none; }
+  .filter-search-wrap { width: 100%; min-width: 0; }
 }
 
 /* Print-friendly resume styling */
@@ -1368,7 +1561,9 @@ main {
   .metrics-grid,
   #writing,
   .site-footer,
-  .section-action {
+  .section-action,
+  .filter-bar,
+  .project-links {
     display: none !important;
   }
 

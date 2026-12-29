@@ -7,6 +7,7 @@ const publishedPosts = (await getCollection('blog', ({ data }) => import.meta.en
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 const recentPosts = publishedPosts.slice(0, 3);
+const featuredProjects = projects.filter((p) => p.featured).slice(0, 3);
 const formatDate = (date: Date) =>
   date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
 
@@ -128,6 +129,7 @@ const cliData = {
               <button type="button" class="chip-btn" data-cmd="help">help</button>
               <button type="button" class="chip-btn" data-cmd="exp">exp</button>
               <button type="button" class="chip-btn" data-cmd="stack">stack</button>
+              <button type="button" class="chip-btn" data-cmd="ls projects">ls projects</button>
               <button type="button" class="chip-btn" data-cmd="ls blog">ls blog</button>
               <button type="button" class="chip-btn" data-cmd="contact">contact</button>
               <button type="button" class="chip-btn" data-cmd="theme">theme</button>
@@ -218,15 +220,15 @@ const cliData = {
       <div class="section-header">
         <div>
           <div class="section-eyebrow">[03] / selected_work</div>
-          <h2 class="section-title">Projects</h2>
+          <h2 class="section-title">Featured Projects</h2>
         </div>
-        <a href={profile.github} target="_blank" rel="noopener noreferrer" class="section-action">
-          github.com/thehvshah97 &rarr;
+        <a href="/projects" class="section-action">
+          open ~/projects ({projects.length}) &rarr;
         </a>
       </div>
 
       <div class="projects-grid">
-        {projects.map((project) => (
+        {featuredProjects.map((project) => (
           <article class="project-card">
             <div class="project-date-row">
               <span class="project-date">{project.date}</span>
@@ -243,6 +245,21 @@ const cliData = {
               {project.tech.map((t) => (
                 <span class="tag">{t}</span>
               ))}
+            </div>
+            <div class="project-links">
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-ext-link"
+              >
+                github &rarr;
+              </a>
+              {project.blogSlug && (
+                <a href={`/blog/${project.blogSlug}`} class="project-ext-link is-secondary">
+                  read post &rarr;
+                </a>
+              )}
             </div>
           </article>
         ))}
@@ -407,10 +424,13 @@ const cliData = {
           cliData.exp.forEach((e) => appendLine(`▸ ${e}`));
           const el = document.getElementById('experience');
           if (el) el.scrollIntoView({ behavior: 'smooth' });
-        } else if (cmd === 'projects') {
+        } else if (cmd === 'projects' || cmd === 'ls projects') {
           cliData.projects.forEach((p) => appendLine(`▸ ${p}`));
-          const el = document.getElementById('projects');
-          if (el) el.scrollIntoView({ behavior: 'smooth' });
+          const link = document.createElement('a');
+          link.href = '/projects';
+          link.className = 'term-line term-link';
+          link.textContent = `→ open /projects (${cliData.projects.length} repos)`;
+          output.appendChild(link);
         } else if (cmd === 'stack' || cmd === 'skills') {
           cliData.stack.forEach((s) => appendLine(s));
         } else if (cmd === 'edu' || cmd === 'education') {

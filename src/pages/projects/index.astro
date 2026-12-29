@@ -1,0 +1,208 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { profile, projects, projectCategories } from '../../data/resume';
+
+const counts = new Map<string, number>();
+counts.set('all', projects.length);
+for (const cat of projectCategories) {
+  counts.set(cat, projects.filter((p) => p.category === cat).length);
+}
+---
+
+<BaseLayout
+  title={`Projects — ${profile.name}`}
+  description={`Open-source and engineering projects by ${profile.name} across Go, Java, Python, TypeScript, PHP, cloud infrastructure, and applied AI.`}
+>
+  <div id="top" class="container">
+    <section class="page-hero">
+      <div class="console-bar">
+        <span><strong class="hud-accent">~/projects</strong> &middot; ls -la --all</span>
+        <span class="hud-muted" id="project-count">{projects.length} {projects.length === 1 ? 'repo' : 'repos'} indexed</span>
+      </div>
+      <h1 class="page-title">Projects</h1>
+      <p class="page-subtitle">
+        All engineering repositories from my GitHub — spanning distributed messaging, AI agent workflows, backend APIs, full-stack web apps, applied ML, and computer science fundamentals.
+      </p>
+    </section>
+
+    <section class="section" style="padding-top: 10px; border-top: none; padding-bottom: 64px;">
+      <div class="filter-bar" role="region" aria-label="Filter projects">
+        <div class="filter-chips" role="tablist" aria-label="Project categories">
+          <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">
+            all <span class="filter-count">{counts.get('all')}</span>
+          </button>
+          {projectCategories.map((cat) => (
+            <button type="button" class="filter-chip" data-filter={cat} aria-pressed="false">
+              {cat} <span class="filter-count">{counts.get(cat)}</span>
+            </button>
+          ))}
+        </div>
+        <div class="filter-search-wrap">
+          <span class="filter-search-prompt" aria-hidden="true">/</span>
+          <input
+            id="project-search"
+            class="filter-search"
+            type="search"
+            placeholder="grep project, tech..."
+            aria-label="Search projects"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+      </div>
+
+      <div class="all-projects-grid" id="projects-grid">
+        {projects.map((project) => {
+          const searchText = [
+            project.title,
+            project.subtitle,
+            project.category,
+            project.metric,
+            ...project.tech,
+            ...project.highlights,
+          ]
+            .join(' ')
+            .toLowerCase();
+
+          return (
+            <article
+              class="project-card project-card-full"
+              data-category={project.category}
+              data-search={searchText}
+            >
+              {project.image && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-preview-link"
+                  aria-label={`View ${project.title} on GitHub`}
+                >
+                  <img
+                    src={project.image}
+                    alt={project.imageAlt ?? `${project.title} preview`}
+                    class="project-preview"
+                    loading="lazy"
+                  />
+                </a>
+              )}
+
+              <div class="project-body">
+                <div class="project-date-row">
+                  <div class="project-meta-left">
+                    <span class="project-cat">{project.category}</span>
+                    <span class="project-date">{project.date}</span>
+                  </div>
+                  <span class="project-badge">{project.metric}</span>
+                </div>
+
+                <h2 class="project-title">{project.title}</h2>
+                <p class="project-subtitle">{project.subtitle}</p>
+
+                <ul class="project-bullets">
+                  {project.highlights.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+
+                <div class="tag-list">
+                  {project.tech.map((t) => (
+                    <span class="tag">{t}</span>
+                  ))}
+                </div>
+
+                <div class="project-links">
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-ext-link"
+                  >
+                    github &rarr;
+                  </a>
+                  {project.blogSlug && (
+                    <a href={`/blog/${project.blogSlug}`} class="project-ext-link is-secondary">
+                      read post &rarr;
+                    </a>
+                  )}
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <div id="empty-filter-state" class="empty-card empty-filter-state" hidden>
+        <div class="section-eyebrow" style="margin-bottom: 8px;">0 matches</div>
+        <h2>No projects match that filter</h2>
+        <p>Try another category or clear your search query.</p>
+        <button type="button" id="reset-filters" class="btn btn-secondary">reset --all</button>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const chips = Array.from(document.querySelectorAll('.filter-chip[data-filter]'));
+      const cards = Array.from(document.querySelectorAll('#projects-grid .project-card'));
+      const searchInput = document.getElementById('project-search');
+      const countEl = document.getElementById('project-count');
+      const emptyEl = document.getElementById('empty-filter-state');
+      const resetBtn = document.getElementById('reset-filters');
+      if (!chips.length || !cards.length) return;
+
+      let activeCategory = 'all';
+
+      const applyFilters = () => {
+        const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        let visible = 0;
+
+        cards.forEach((card) => {
+          const cat = card.getAttribute('data-category') || '';
+          const haystack = card.getAttribute('data-search') || '';
+          const matchesCat = activeCategory === 'all' || cat === activeCategory;
+          const matchesQuery = !query || haystack.includes(query);
+          const show = matchesCat && matchesQuery;
+          card.hidden = !show;
+          if (show) visible += 1;
+        });
+
+        if (countEl) {
+          countEl.textContent = `${visible} ${visible === 1 ? 'repo' : 'repos'} ${visible === cards.length ? 'indexed' : 'shown'}`;
+        }
+        if (emptyEl) {
+          emptyEl.hidden = visible > 0;
+        }
+      };
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeCategory = chip.getAttribute('data-filter') || 'all';
+          chips.forEach((c) => {
+            const active = c === chip;
+            c.classList.toggle('is-active', active);
+            c.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          activeCategory = 'all';
+          if (searchInput) searchInput.value = '';
+          chips.forEach((c) => {
+            const active = c.getAttribute('data-filter') === 'all';
+            c.classList.toggle('is-active', active);
+            c.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          applyFilters();
+        });
+      }
+    })();
+  </script>
+</BaseLayout>
