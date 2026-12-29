@@ -10,7 +10,7 @@ If you use AI coding agents every day, you have probably written the same prompt
 
 And if you work on a team, that repetition multiplies. Five engineers using four different tools produce five completely different pull requests, five different debugging habits, and five different definitions of "done."
 
-That is why I built [**agentic-coding-skills**](https://github.com/thehvshah97/agentic-coding-skills): a portable collection of **13 modular `SKILL.md` workflows** designed to work across **Antigravity**, **Claude Code**, **OpenAI Codex**, and **Cursor**.
+That is why I built [**agentic-coding-skills**](https://github.com/thehvshah97/agentic-coding-skills): a portable collection of **14 modular `SKILL.md` workflows** designed to work across **Antigravity**, **Claude Code**, **OpenAI Codex**, and **Cursor**.
 
 While putting the repo together, I realized a skill isn't just "a saved prompt." For me, agentic coding skills actually solve **two different problems**:
 
@@ -37,7 +37,12 @@ A few examples from the repo that fit this bucket:
 - **`performance-profiling` & `security-audit`:** Pushes you to baseline and measure before optimizing, or walk through a structured threat-and-secrets checklist instead of eyeballing code.
 - **`verification-before-done`:** A strict pre-handoff gate built around one rule: **evidence before claims**. A test run *before* your last edit doesn't count. Every claim (*"tests pass"*, *"build succeeds"*) needs fresh command output and exit-code honesty — and anything you *couldn't* verify gets called out explicitly.
 
-Even outside day-to-day coding, the same pattern works. I recently added `jobfit` to the repo for zero-hallucination job-search triage and resume tailoring: it encodes strict grounding rules and an ID-based experience schema so the workflow stays factual instead of inventing bullet points.
+The same pattern extends to specialized companion tools I built alongside the repo:
+
+- **`jobfit`** (standalone or paired with the [**jobfit**](https://github.com/thehvshah97/jobfit) CLI): runs zero-hallucination job-search triage, ID-based resume tailoring, grounded cover letters/cold outreach, and honest skill-gap reporting against a master `experience.yaml` bank — strict grounding rules instead of invented bullet points.
+- **`uml-class-studio`** (standalone or paired with the [**UML Class Studio**](https://github.com/thehvshah97/uml-class-studio) web app): generates grounded Mermaid `classDiagram`s, importable `diagram.json` files, legacy CSV exports, and optional Java/TypeScript skeletons — either for an existing codebase (*as-is* architecture) or for proposed changes (*before/after* and annotated diff diagrams).
+
+`uml-class-studio` actually bridges both jobs at once: it helps *you* read unfamiliar code and think through coupling before writing a line, and it gives a *team* a repeatable diagram format for ADRs and pull requests.
 
 The subtle benefit here isn't automation. It's **skill building**. Use `assumption-grilling` or `systematic-debugging` enough times and you start catching missing constraints and sloppy verification on your own, even without an agent open.
 
@@ -160,7 +165,7 @@ Skills are lightweight and genuinely useful, so it's worth being honest about wh
 - **They don't replace team agreement.** If half your team wants terse PRs and the other half wants detailed ADRs, writing a `SKILL.md` just automates the argument. Agree on the standard first, *then* encode it.
 - **They aren't enforcement.** CI, branch protection, linters, and tests enforce hard guarantees. Skills guide the *process* and make doing the right thing the easy default.
 - **Bloated skills get ignored.** Copying your entire internal wiki into a single `SKILL.md` wastes context and dilutes the steps that matter. Keep procedures crisp and move bulky reference material into `references/`.
-- **Don't install thirteen at once.** Start with two: one skill for a habit *you* want to sharpen (like `verification-before-done` or `systematic-debugging`), and one skill for an artifact your *team* wants to standardize (like `pr-authoring`).
+- **Don't install fourteen at once.** Start with two: one skill for a habit *you* want to sharpen (like `verification-before-done` or `systematic-debugging`), and one skill for an artifact your *team* wants to standardize (like `pr-authoring`).
 
 ---
 
@@ -168,7 +173,7 @@ Skills are lightweight and genuinely useful, so it's worth being honest about wh
 
 The full catalog, per-tool install guide (`INSTALL.md`), starter template, and validator are on GitHub at [github.com/thehvshah97/agentic-coding-skills](https://github.com/thehvshah97/agentic-coding-skills).
 
-To drop all 13 skills into a project using `.agents/skills/` (or copy just `skills/pr-authoring` to try the team-standardization side first):
+To drop all 14 skills into a project using `.agents/skills/` (or copy just `skills/pr-authoring` to try the team-standardization side first):
 
 ```bash
 mkdir -p /path/to/your-project/.agents/skills

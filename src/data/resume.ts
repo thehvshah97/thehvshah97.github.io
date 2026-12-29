@@ -19,6 +19,7 @@ export interface ProjectItem {
   tech: string[];
   highlights: string[];
   githubUrl: string;
+  liveUrl?: string;
   blogSlug?: string;
   image?: string;
   imageAlt?: string;
@@ -137,6 +138,7 @@ export const projects: ProjectItem[] = [
     highlights: [
       'Replaces N×M broker glue scripts with a single canonical core.Message envelope and zero-dependency core/ package.',
       'Ships Kafka (franz-go, manual offset commit on Ack), AWS SQS (Delete on Ack), file/JSONL, stdin, and stdout connectors with late-bound JSON config.',
+      'Adds optional retries with equal-jitter backoff, DLQ routing with diagnostic headers, bounded worker concurrency, and graceful drain on shutdown.',
     ],
     githubUrl: 'https://github.com/thehvshah97/msgbridge',
     blogSlug: 'building-msgbridge',
@@ -147,16 +149,44 @@ export const projects: ProjectItem[] = [
     title: 'agentic-coding-skills',
     subtitle: 'Portable SKILL.md Workflows for AI Coding Agents',
     date: 'Dec 2026',
-    metric: '13 skills',
+    metric: '14 skills',
     category: 'Tooling & CS',
     tech: ['Markdown', 'Shell', 'GitHub Actions', 'AI Agents'],
     highlights: [
-      'Curated 13 modular engineering workflows (code review, PR authoring, systematic debugging, TDD, architecture planning, security audit, and more) in the portable SKILL.md format.',
+      'Curated 14 modular engineering workflows (code review, PR authoring, systematic debugging, TDD, architecture planning, security audit, job tailoring, UML class diagrams, and more) in the portable SKILL.md format.',
       'Works across Antigravity, Claude Code, OpenAI Codex, and Cursor with CI validation.',
     ],
     githubUrl: 'https://github.com/thehvshah97/agentic-coding-skills',
     blogSlug: 'agentic-coding-skills',
     featured: true,
+  },
+  {
+    slug: 'jobfit',
+    title: 'jobfit',
+    subtitle: 'Local-First, Zero-Hallucination Job Tailoring CLI',
+    date: 'Dec 2026',
+    metric: 'ID-grounded CLI',
+    category: 'AI & ML',
+    tech: ['Python 3.11+', 'Typer', 'Pydantic', 'Typst', 'pytest'],
+    highlights: [
+      'Maintains one master experience.yaml bank and selects only validated IDs to tailor resumes, cover letters, cold emails, and honest skill-gap reports with zero hallucination.',
+      'Searches public Greenhouse, Lever, and Ashby ATS feeds (plus optional Adzuna/SerpApi) with India-ready city aliases, offline local matching or BYOK LLMs, and optional 1-page Typst PDF auto-fit.',
+    ],
+    githubUrl: 'https://github.com/thehvshah97/jobfit',
+  },
+  {
+    slug: 'uml-class-studio',
+    title: 'UML Class Studio',
+    subtitle: 'Interactive UML Class Diagram Editor & Code Generator',
+    date: 'Dec 2026',
+    metric: 'Java + TS codegen',
+    category: 'Tooling & CS',
+    tech: ['React 19', 'TypeScript', 'Vite', 'SVG', 'Vitest'],
+    highlights: [
+      'Browser-based SVG editor for classes, abstract classes, and interfaces with edge-clipped association, inheritance, composition, and aggregation links (including self-loops).',
+      'Live Java and TypeScript skeleton generation via Chain of Responsibility, plus Singleton/Observer state with undo/redo, JSON and legacy CSV import/export, and SVG/2× PNG export.',
+    ],
+    githubUrl: 'https://github.com/thehvshah97/uml-class-studio',
   },
   {
     slug: 'logicattack',
@@ -172,6 +202,21 @@ export const projects: ProjectItem[] = [
     ],
     githubUrl: 'https://github.com/thehvshah97/LogicAttack',
     featured: true,
+  },
+  {
+    slug: 'uml-class-studio',
+    title: 'uml-class-studio',
+    subtitle: 'Interactive UML Class Diagram Editor & Live Code Generator',
+    date: 'Dec 2026',
+    metric: 'Java + TS',
+    category: 'Tooling & CS',
+    tech: ['TypeScript', 'React', 'Vite', 'SVG', 'Vitest'],
+    highlights: [
+      'Browser-based UML class diagram editor with drag-and-drop, snap-to-grid, pan/zoom, self-relationships, undo/redo, light/dark themes, and SVG/PNG export.',
+      'Rebuilds classic GoF patterns (Singleton, Observer, Decorator, Chain of Responsibility) for live Java & TypeScript code generation, JSON persistence, and legacy CSV import.',
+    ],
+    githubUrl: 'https://github.com/thehvshah97/uml-class-studio',
+    liveUrl: 'https://thehvshah97.github.io/uml-class-studio/',
   },
   {
     slug: 'design-patterns',

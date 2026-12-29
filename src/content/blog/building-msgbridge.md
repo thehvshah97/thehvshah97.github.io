@@ -2,6 +2,7 @@
 title: "Why I Built msgbridge: Notes on Designing an Any-to-Any Message Bridge in Go"
 description: "How a single canonical message envelope, late-bound JSON config, and shutdown-safe manual acks turn messy broker glue scripts into a small, testable Go pipeline—plus where you can actually use it."
 pubDate: 2026-12-27
+updatedDate: 2026-12-29
 tags: ["go", "distributed-systems", "kafka", "aws-sqs", "architecture"]
 draft: false
 ---
@@ -144,7 +145,35 @@ It's a small detail (5 seconds for both Kafka commits and SQS deletes), and it m
 
 Local end-to-end testing uses Docker Compose with Kafka in KRaft mode (`apache/kafka:3.9.0`) and LocalStack for SQS — super helpful for actually watching messages cross brokers.
 
-But unit tests shouldn't require Docker. Both broker connectors define tiny unexported interfaces covering only the SDK calls they actually use (`consumerClient` / `producerClient` in Kafka, `clientAPI` in SQS). All 10 unit tests across `core`, `kafka`, and `sqs` verify the contract that actually matters — *don't commit or delete when the sink fails, do commit when a filter drops a message, preserve keys and headers, handle standard and FIFO SQS queues* — in milliseconds with `go test -race ./...`.
+But unit tests shouldn't require Docker. Both broker connectors define tiny unexported interfaces covering only the SDK calls they actually use (`consumerClient` / `producerClient` in Kafka, `clientAPI` in SQS). All 20 unit tests across `core`, `kafka`, and `sqs` verify the contracts that actually matter — *don't commit or delete when the sink fails, do commit when a filter drops a message, retry with jitter without mutating originals, route poison pills to the DLQ, drain in-flight workers on shutdown, preserve keys and headers, handle standard and FIFO SQS queues* — in milliseconds with `go test -race ./...`.
+
+## Phase 3: Retries, DLQs, Concurrency, and Graceful Drain
+
+With the core loop and real broker acks in place, Phase 3 landed the reliability layer right where `handleMessage` used to fail fast. Every field is optional on `PipelineConfig` (omitting them preserves the sequential Phase 1/2 defaults: 1 attempt, no DLQ, concurrency 1, and a `30s` shutdown timeout), with a small `Duration` wrapper so configs accept readable strings like `"200ms"` or `"30s"` and fail fast via `cfg.Validate()`:
+
+```json
+{
+  "dlq": {
+    "type": "file",
+    "config": { "path": "output/orders-dlq.jsonl", "format": "json" }
+  },
+  "retry": {
+    "max_attempts": 3,
+    "initial_delay": "200ms",
+    "max_delay": "5s"
+  },
+  "concurrency": 4,
+  "buffer_size": 16,
+  "shutdown_timeout": "30s"
+}
+```
+
+Four small details kept the behavior predictable under failure:
+
+- **Exponential backoff with equal jitter + cloning:** Transform and sink errors retry with jittered backoff in `[delay/2, delay)`. Each attempt runs on `msg.Clone()` (copying headers and payload slices via `maps.Clone` and slice copy) so a mutating transform never corrupts a subsequent retry or the message sent to the DLQ.
+- **Poison-pill isolation via DLQ:** When retries are exhausted and a `dlq` sink is configured, the original unmutated message is written to the DLQ with `dlq.error`, `dlq.attempts`, `dlq.pipeline`, and `dlq.timestamp` headers — and the source receives `Ack(nil)` so one bad message doesn't stall the rest of the stream. If the DLQ write itself fails (or no DLQ is configured), the source receives `Ack(err)` and the pipeline aborts.
+- **Bounded concurrency with thread-safe sinks:** A shared worker pool processes up to `concurrency` messages through a bounded `buffer_size` channel. Because multiple workers can write at once, the `file` and `stdout` sinks synchronize `Write` (and `file.Close`) with a `sync.Mutex`.
+- **Two-context graceful drain:** `Pipeline.Run` splits the lifecycle into `readCtx` and `workCtx` (`context.WithoutCancel(ctx)`). On `SIGINT`/`SIGTERM`, reading stops immediately — and any message that wasn't handed to a worker yet gets nacked for redelivery — while in-flight workers keep finishing transforms, retries, sink/DLQ writes, and acks up to `shutdown_timeout`. If the drain window expires, `workCtx` cancels and unfinished messages are nacked so the broker redelivers them.
 
 ## Real-World Examples Where You Can Use This
 
@@ -173,19 +202,19 @@ Because `msgbridge` compiles to a static, `CGO_ENABLED=0` binary inside a distro
 
 ## Honest Tradeoffs (and What's Still Unfinished)
 
-Right now `msgbridge` is at `v0.1.0`. It's clean and honest about what it doesn't do yet, and I think those tradeoffs are worth naming directly:
+Phase 3 closed the biggest gap from `v0.1.0`, and there are still clear tradeoffs worth naming directly:
 
-- **Fail-fast and sequential:** `Pipeline.Run` processes one message at a time and exits on sink errors after nacking the source message. That's great for learning and low-to-medium volume forwarding, and it's also why Phase 3 is focused on retries with exponential backoff, dead-letter queue routing, and bounded concurrency.
-- **At-least-once duplicates on partial fan-out:** If a transform splits 1 message into 3 and writing message #2 fails, message #1 has already landed downstream while the original source message gets nacked and redelivered. Downstream consumers always need to be idempotent.
+- **Ordering vs. concurrency:** Setting `concurrency > 1` boosts throughput across a bounded worker pool, but removes strict per-message ordering guarantees. When a fatal error triggers (for example, a failed DLQ write), already-queued messages are nacked immediately instead of hammering a failing sink or DLQ.
+- **DLQ headers meet broker limits:** Routing failed messages to an SQS DLQ adds 4 `dlq.*` headers, which count toward SQS's 10-attribute cap per message — so a JSONL `file` DLQ is often safer when upstream messages carry lots of headers.
+- **At-least-once duplicates on partial fan-out:** If a transform splits 1 message into 3 and writing message #2 fails after retries, message #1 has already landed downstream while the original source message gets DLQ'd or redelivered. Downstream consumers still need to be idempotent.
 - **Simplicity over peak throughput:** The Kafka source commits offsets *per message* rather than in batches, and flattens duplicate Kafka header keys into a `map[string]string` (last key wins).
 - **When *not* to use it:** If you need schema-aware CDC from Postgres, massive horizontally scaled throughput today, or managed connectors with zero ops, reach for Kafka Connect, Debezium, Vector, or AWS EventBridge Pipes. `msgbridge` shines in the smaller, sharper gap where you want a transparent Go binary you can read end-to-end in ten minutes.
 
 ## What's Next
 
-The foundation is intentionally small so future phases slot straight into `Pipeline.Run` without rewriting connectors:
+Phases 1–3 are shipped (core contracts, Kafka/SQS connectors, and retries/DLQ/concurrency/graceful drain). Next up:
 
-- **Phase 3 (Reliability):** retries with exponential backoff, a dead-letter queue (DLQ) sink hook right where `handleMessage` currently returns an error, bounded worker concurrency, and graceful drain.
 - **Phase 4 (Transforms & throughput):** JSON remap/routing, multi-sink fan-out, and batched writes (`SendMessageBatch`).
-- **Phase 5 (Ecosystem):** RabbitMQ, Redis Streams, NATS, YAML configs, and Prometheus/OpenTelemetry metrics.
+- **Phase 5 (Ecosystem):** RabbitMQ, Redis Streams, NATS, YAML configs, Prometheus/OpenTelemetry metrics, and a replay UI.
 
 If you're learning distributed messaging patterns or just want a minimal reference for how Go connectors handle manual acks across Kafka and SQS, the code is on GitHub at [github.com/thehvshah97/msgbridge](https://github.com/thehvshah97/msgbridge).
