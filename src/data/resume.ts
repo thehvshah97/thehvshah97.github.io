@@ -147,14 +147,15 @@ export const projects: ProjectItem[] = [
     title: 'agentic-coding-skills',
     subtitle: 'Portable SKILL.md Workflows for AI Coding Agents',
     date: 'Dec 2026',
-    metric: '12 skills',
+    metric: '13 skills',
     category: 'Tooling & CS',
     tech: ['Markdown', 'Shell', 'GitHub Actions', 'AI Agents'],
     highlights: [
-      'Curated 12 modular engineering workflows (code review, systematic debugging, TDD, architecture planning, security audit, and more) in the portable SKILL.md format.',
+      'Curated 13 modular engineering workflows (code review, PR authoring, systematic debugging, TDD, architecture planning, security audit, and more) in the portable SKILL.md format.',
       'Works across Antigravity, Claude Code, OpenAI Codex, and Cursor with CI validation.',
     ],
     githubUrl: 'https://github.com/thehvshah97/agentic-coding-skills',
+    blogSlug: 'agentic-coding-skills',
     featured: true,
   },
   {
