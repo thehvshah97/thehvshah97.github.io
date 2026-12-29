@@ -187,6 +187,7 @@ export const projects: ProjectItem[] = [
       'Live Java and TypeScript skeleton generation via Chain of Responsibility, plus Singleton/Observer state with undo/redo, JSON and legacy CSV import/export, and SVG/2× PNG export.',
     ],
     githubUrl: 'https://github.com/thehvshah97/uml-class-studio',
+    liveUrl: 'https://thehvshah97.github.io/uml-class-studio/',
   },
   {
     slug: 'logicattack',
@@ -202,21 +203,6 @@ export const projects: ProjectItem[] = [
     ],
     githubUrl: 'https://github.com/thehvshah97/LogicAttack',
     featured: true,
-  },
-  {
-    slug: 'uml-class-studio',
-    title: 'uml-class-studio',
-    subtitle: 'Interactive UML Class Diagram Editor & Live Code Generator',
-    date: 'Dec 2026',
-    metric: 'Java + TS',
-    category: 'Tooling & CS',
-    tech: ['TypeScript', 'React', 'Vite', 'SVG', 'Vitest'],
-    highlights: [
-      'Browser-based UML class diagram editor with drag-and-drop, snap-to-grid, pan/zoom, self-relationships, undo/redo, light/dark themes, and SVG/PNG export.',
-      'Rebuilds classic GoF patterns (Singleton, Observer, Decorator, Chain of Responsibility) for live Java & TypeScript code generation, JSON persistence, and legacy CSV import.',
-    ],
-    githubUrl: 'https://github.com/thehvshah97/uml-class-studio',
-    liveUrl: 'https://thehvshah97.github.io/uml-class-studio/',
   },
   {
     slug: 'design-patterns',
@@ -274,8 +260,6 @@ export const projects: ProjectItem[] = [
       'Supports custom date ranges, surge presets, debounced state search, live API status checks, and CSV export.',
     ],
     githubUrl: 'https://github.com/thehvshah97/Covid-Tracker',
-    image: '/images/projects/covid-tracker-dashboard.jpg',
-    imageAlt: 'COVID-19 Data Dashboard preview showing state KPI cards and Chart.js time-series visualization',
   },
   {
     slug: 'backpacker',
@@ -290,8 +274,6 @@ export const projects: ProjectItem[] = [
       'Features an editorial Trail Guide UI, interactive region spotlight, marketplace filtering, ticket-style booking history, and an admin console.',
     ],
     githubUrl: 'https://github.com/thehvshah97/BackPacker',
-    image: '/images/projects/backpacker-home.jpg',
-    imageAlt: 'BackPacker adventure travel booking platform home page with Editorial Bento Trail Guide UI',
   },
   {
     slug: 'caption-generator',

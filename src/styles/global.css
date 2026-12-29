@@ -1042,6 +1042,7 @@ main {
 .all-projects-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   gap: 16px;
 }
 
@@ -1514,7 +1515,7 @@ main {
   .hero-grid { grid-template-columns: 1fr; }
   .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .projects-grid { grid-template-columns: 1fr; }
-  .all-projects-grid { grid-template-columns: 1fr; }
+  .all-projects-grid { grid-template-columns: 1fr; grid-auto-rows: auto; }
   .about-grid,
   .edu-grid,
   .skills-grid { grid-template-columns: 1fr; }
