@@ -45,7 +45,7 @@ export const profile = {
   name: 'Harshit Viren Shah',
   shortName: 'Harshit Shah',
   monogram: 'HS',
-  role: 'Software Engineer',
+  role: 'Senior Software Engineer',
   headline: 'Cloud Infrastructure, Distributed Systems & Applied AI',
   location: 'India',
   email: 'hvshah97@gmail.com',
@@ -55,12 +55,12 @@ export const profile = {
   tagline:
     'I build reliable, cost-efficient cloud systems, low-latency backend services, and automated AI-driven engineering workflows.',
   about: [
-    'I am a Software Engineer at Cimpress in India, working across cloud infrastructure, distributed backend services, and AI-assisted developer tooling. My recent work has focused on migrating legacy workloads to Linux cloud infrastructure, eliminating AWS data-transfer bottlenecks, engineering sub-10ms caching layers, and enabling risk-free production rollouts through traffic shadowing.',
+    'I am a Senior Software Engineer at Cimpress in India, working across cloud infrastructure, distributed backend services, and AI-assisted developer tooling. My recent work has focused on migrating legacy workloads to Linux cloud infrastructure, eliminating AWS data-transfer bottlenecks, engineering sub-10ms caching layers, and enabling risk-free production rollouts through traffic shadowing.',
     'Before Cimpress, I built AWS-backed web systems, an NLP chatbot, and a mentor-mentee matching engine at Arizona State University, and earlier spent three years at WTW engineering RESTful integration layers, Elasticsearch search indices, and parallel cloud provisioning across enterprise applications.',
     'I hold an M.S. in Computer Science from Arizona State University (3.93/4.0) and a B.Tech. in Computer Engineering from the University of Mumbai.',
   ],
   quickFacts: [
-    { label: 'Current Role', value: 'Software Engineer @ Cimpress' },
+    { label: 'Current Role', value: 'Senior Software Engineer @ Cimpress' },
     { label: 'Location', value: 'India' },
     { label: 'Education', value: 'M.S. CS, Arizona State University' },
     { label: 'Focus Areas', value: 'Cloud, Backend, Automation & AI' },
@@ -81,8 +81,18 @@ export const experience: ExperienceItem[] = [
   {
     company: 'Cimpress',
     location: 'India',
+    role: 'Senior Software Engineer',
+    period: 'Jan 2027 – Present',
+    highlights: [
+      'Promoted to Senior Software Engineer effective Jan 2027, continuing to work across cloud infrastructure, distributed backend services, and AI-driven engineering workflows.',
+    ],
+    tags: ['AWS', 'Cloud Infrastructure', 'Distributed Systems', 'AI Agents'],
+  },
+  {
+    company: 'Cimpress',
+    location: 'India',
     role: 'Software Engineer',
-    period: 'Sep 2025 – Present',
+    period: 'Sep 2025 – Dec 2026',
     highlights: [
       'Migrated legacy services to Linux-based cloud infrastructure, optimizing resource utilization, improving response times, and reducing annual operational costs by $500,000.',
       'Designed an AWS S3 storage solution that eliminated data transfer bottlenecks and reduced NAT gateway charges by $100,000.',

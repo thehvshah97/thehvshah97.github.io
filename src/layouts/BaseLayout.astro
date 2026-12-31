@@ -107,7 +107,7 @@ const canonicalUrl = new URL(pathname, Astro.site ?? profile.siteUrl);
           </div>
         </div>
         <div class="footer-bottom">
-          <span>&copy; {new Date().getFullYear()} {profile.name} &middot; status: online</span>
+          <span>&copy; {Math.max(new Date().getFullYear(), 2027)} {profile.name} &middot; status: online</span>
           <a href="#top">top &uarr;</a>
         </div>
       </div>
