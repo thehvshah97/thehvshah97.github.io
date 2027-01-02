@@ -39,7 +39,7 @@ A few examples from the repo that fit this bucket:
 
 The same pattern extends to specialized companion tools I built alongside the repo:
 
-- **`jobfit`** (standalone or paired with the [**jobfit**](https://github.com/thehvshah97/jobfit) CLI): runs zero-hallucination job-search triage, ID-based resume tailoring, grounded cover letters/cold outreach, and honest skill-gap reporting against a master `experience.yaml` bank — strict grounding rules instead of invented bullet points.
+- **`jobfit`** (standalone or paired with the [**jobfit**](https://github.com/thehvshah97/jobfit) CLI/MCP server — see [how I built it](/blog/building-jobfit)): runs zero-hallucination job-search triage, ID-based resume tailoring, 3-pass AI review with a single-update cap, seniority checks, and honest skill-gap reporting against a master `experience.yaml` bank.
 - **`uml-class-studio`** (standalone or paired with the [**UML Class Studio**](https://github.com/thehvshah97/uml-class-studio) web app): generates grounded Mermaid `classDiagram`s, importable `diagram.json` files, legacy CSV exports, and optional Java/TypeScript skeletons — either for an existing codebase (*as-is* architecture) or for proposed changes (*before/after* and annotated diff diagrams).
 
 `uml-class-studio` actually bridges both jobs at once: it helps *you* read unfamiliar code and think through coupling before writing a line, and it gives a *team* a repeatable diagram format for ADRs and pull requests.
